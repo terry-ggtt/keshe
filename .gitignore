@@ -1,0 +1,10 @@
+target/
+dist/
+node_modules/
+data/
+logs/
+artifacts/
+*.pid
+.idea/
+.env
+*.tsbuildinfo

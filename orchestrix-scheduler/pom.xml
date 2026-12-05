@@ -1,0 +1,8 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>io.orchestrix</groupId><artifactId>orchestrix</artifactId><version>1.0.0</version></parent>
+  <artifactId>orchestrix-scheduler</artifactId>
+  <dependencies><dependency><groupId>io.orchestrix</groupId><artifactId>orchestrix-common</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.orchestrix</groupId><artifactId>orchestrix-transport</artifactId><version>${project.version}</version></dependency></dependencies>
+  
+</project>

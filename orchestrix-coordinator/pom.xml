@@ -1,0 +1,21 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>io.orchestrix</groupId><artifactId>orchestrix</artifactId><version>1.0.0</version></parent>
+  <artifactId>orchestrix-coordinator</artifactId>
+  <dependencies><dependency><groupId>io.orchestrix</groupId><artifactId>orchestrix-common</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.orchestrix</groupId><artifactId>orchestrix-transport</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.orchestrix</groupId><artifactId>orchestrix-scheduler</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.orchestrix</groupId><artifactId>orchestrix-resource</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-websocket</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-jdbc</artifactId></dependency>
+    <dependency><groupId>org.flywaydb</groupId><artifactId>flyway-core</artifactId></dependency>
+    <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency></dependencies>
+  <build>
+    <resources>
+      <resource><directory>src/main/resources</directory></resource>
+      <resource><directory>../orchestrix-frontend/dist</directory><targetPath>static</targetPath></resource>
+    </resources>
+    <finalName>orchestrix-coordinator</finalName><plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId><configuration><mainClass>io.orchestrix.coordinator.CoordinatorApplication</mainClass></configuration></plugin></plugins></build>
+</project>

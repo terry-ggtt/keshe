@@ -1,0 +1,59 @@
+<configuration>
+  <springProperty name="DIR" source="orchestrix.logs" defaultValue="./logs"/>
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+  <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+  <appender name="coordinator" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${DIR}/coordinator.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <fileNamePattern>${DIR}/coordinator.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+      <maxFileSize>10MB</maxFileSize><maxHistory>7</maxHistory><totalSizeCap>100MB</totalSizeCap>
+    </rollingPolicy>
+    <encoder><pattern>%date %-5level [%thread] %logger - %msg%n</pattern></encoder>
+  </appender>
+  <appender name="transport" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${DIR}/transport.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <fileNamePattern>${DIR}/transport.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+      <maxFileSize>10MB</maxFileSize><maxHistory>7</maxHistory><totalSizeCap>100MB</totalSizeCap>
+    </rollingPolicy>
+    <encoder><pattern>%date %-5level [%thread] %logger - %msg%n</pattern></encoder>
+  </appender>
+  <appender name="scheduler" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${DIR}/scheduler.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <fileNamePattern>${DIR}/scheduler.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+      <maxFileSize>10MB</maxFileSize><maxHistory>7</maxHistory><totalSizeCap>100MB</totalSizeCap>
+    </rollingPolicy>
+    <encoder><pattern>%date %-5level [%thread] %logger - %msg%n</pattern></encoder>
+  </appender>
+  <appender name="worker" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${DIR}/worker.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <fileNamePattern>${DIR}/worker.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+      <maxFileSize>10MB</maxFileSize><maxHistory>7</maxHistory><totalSizeCap>100MB</totalSizeCap>
+    </rollingPolicy>
+    <encoder><pattern>%date %-5level [%thread] %logger - %msg%n</pattern></encoder>
+  </appender>
+  <appender name="resource" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${DIR}/resource.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <fileNamePattern>${DIR}/resource.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+      <maxFileSize>10MB</maxFileSize><maxHistory>7</maxHistory><totalSizeCap>100MB</totalSizeCap>
+    </rollingPolicy>
+    <encoder><pattern>%date %-5level [%thread] %logger - %msg%n</pattern></encoder>
+  </appender>
+  <appender name="deadlock" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${DIR}/deadlock.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <fileNamePattern>${DIR}/deadlock.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+      <maxFileSize>10MB</maxFileSize><maxHistory>7</maxHistory><totalSizeCap>100MB</totalSizeCap>
+    </rollingPolicy>
+    <encoder><pattern>%date %-5level [%thread] %logger - %msg%n</pattern></encoder>
+  </appender>
+  <logger name="orchestrix.transport" additivity="false"><appender-ref ref="transport"/></logger>
+  <logger name="orchestrix.scheduler" additivity="false"><appender-ref ref="scheduler"/></logger>
+  <logger name="orchestrix.worker" additivity="false"><appender-ref ref="worker"/></logger>
+  <logger name="orchestrix.resource" additivity="false"><appender-ref ref="resource"/></logger>
+  <logger name="orchestrix.deadlock" additivity="false"><appender-ref ref="deadlock"/></logger>
+  <root level="INFO"><appender-ref ref="CONSOLE"/><appender-ref ref="coordinator"/></root>
+</configuration>

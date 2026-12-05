@@ -1,0 +1,23 @@
+name: Windows verification
+on: [push, pull_request]
+jobs:
+  build-and-verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm, cache-dependency-path: orchestrix-frontend/package-lock.json}
+      - name: Build and verify the distribution
+        shell: pwsh
+        run: ./scripts/test.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-verification
+          path: |
+            artifacts/
+            **/target/surefire-reports/
+            **/target/site/jacoco/
+

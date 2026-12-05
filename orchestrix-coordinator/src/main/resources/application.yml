@@ -1,0 +1,57 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+  shutdown: graceful
+spring:
+  application:
+    name: Orchestrix
+  datasource:
+    url: ${ORCHESTRIX_DB:jdbc:h2:file:./data/orchestrix}
+    username: sa
+    password: ""
+    hikari:
+      maximum-pool-size: 8
+  flyway:
+    enabled: true
+orchestrix:
+  ipc-host: 127.0.0.1
+  ipc-port: 9091
+  worker-jar: ${ORCHESTRIX_WORKER_JAR:./lib/orchestrix-worker.jar}
+  java-executable: "${ORCHESTRIX_JAVA:}"
+  workers: 3
+  resource-nodes: 2
+  slots: 2
+  heartbeat: 600
+  heartbeat-timeout: 3000
+  lease: 8000
+  max-payload: 8388608
+  max-restarts: 5
+  restart-delay: 500
+  logs: ${ORCHESTRIX_LOGS:./logs}
+  websocket: /ws/events
+  autostart: true
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: jdbc:h2:mem:orchestrix-test;DB_CLOSE_DELAY=-1
+orchestrix:
+  ipc-port: 0
+  autostart: false
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+orchestrix:
+  worker-jar: ./orchestrix-worker/target/orchestrix-worker.jar
+---
+spring:
+  config:
+    activate:
+      on-profile: demo
+logging:
+  level:
+    orchestrix: DEBUG
